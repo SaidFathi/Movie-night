@@ -41,7 +41,7 @@ td.t{font-weight:700;white-space:nowrap}
 @media (max-width:480px){ .tvm-pg{font-size:9.5px;padding:3px 7px;max-width:88%} .tvm-badge{display:none} td,th{padding:7px 6px;font-size:12.5px} }
 </style></head><body><div class="wrap">
 <h1>🎬 أفلام الليلة على التلفزيون</h1>
-<div class="meta">آخر تحديث: ١٢ ديسمبر في ٢:١٢ م بتوقيت قطر · اليوم: 2026-12-12</div>
+<div class="meta">آخر تحديث: ١٢ ديسمبر في ٢:٢٠ م بتوقيت قطر · اليوم: 2026-12-12</div>
 <div class="tvm-sliderwrap" dir="ltr" id="sliderwrap" style="display:none">
   <div class="tvm-slider" id="slider"></div>
   <div class="tvm-nav"><button type="button" class="tvm-btn" id="next" aria-label="التالي">›</button><button type="button" class="tvm-btn" id="play" aria-label="إيقاف">⏸</button><button type="button" class="tvm-btn" id="prev" aria-label="السابق">‹</button></div>
@@ -96,8 +96,8 @@ function renderTable(g){
   const grp = GROUPS.find(x=>x.id===g);
   const rows = g==='all' ? ROWS : ROWS.filter(m=>grp.m(m.channel));
   if (!rows.length){ tw.innerHTML = '<div class="empty">'+(N===0?'لا توجد بيانات لهذا اليوم بعد. أول تحديث بيتم مع تشغيل الورك فلو.':'مفيش أفلام على القناة دي في جدول الليلة.')+'</div>'; return; }
-  tw.innerHTML = '<table><thead><tr><th>الوقت</th><th>الفيلم</th><th>القناة</th></tr></thead><tbody>' +
-    rows.map(m=>'<tr><td class="t">'+m.start+'</td><td>'+m.title+(m.rating?'<span class="rate">⭐'+m.rating+'</span>':'')+'</td><td>'+m.channel+'</td></tr>').join('') +
+  tw.innerHTML = '<table><thead><tr><th>الوقت</th><th>الفيلم</th><th>القناة</th><th>IMDb</th></tr></thead><tbody>' +
+    rows.map(m=>'<tr><td class="t">'+m.start+'</td><td>'+m.title+(m.rating?'<span class="rate">⭐'+m.rating+'</span>':'')+'</td><td>'+m.channel+'</td><td>'+(m.pg?'<span class="pgchip pg-'+m.pg+'">'+(PG_LABEL[m.pg]||m.pg)+'</span>':'—')+'</td></tr>').join('') +
     '</tbody></table>';
 }
 const f = document.getElementById('filters');
