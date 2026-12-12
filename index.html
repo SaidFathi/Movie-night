@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أفلام الليلة</title><style>
+*{box-sizing:border-box} body{font-family:system-ui,-apple-system,sans-serif;background:#faf9f8;color:#1a1a1a;margin:0;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:6px 0 2px} .meta{color:#777;font-size:12.5px;margin:2px 0 12px}
+.tvm-sliderwrap{position:relative;margin:6px 0 2px}
+.tvm-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6%;padding:16px 6% 12px;scrollbar-width:none}
+.tvm-slider::-webkit-scrollbar{display:none}
+.tvm-slide{position:relative;flex:0 0 88%;margin-inline:-18%;max-height:70vh;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#1c1c1e;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:1;transform:scale(.72);opacity:.22;transition:transform .35s ease,opacity .35s ease;aspect-ratio:2/3}
+.tvm-slide.prev{z-index:2;transform:scale(.8) rotate(-4deg);transform-origin:bottom center;opacity:.5}
+.tvm-slide.next{z-index:2;transform:scale(.8) rotate(4deg);transform-origin:bottom center;opacity:.5}
+.tvm-slide.active{z-index:3;transform:none;opacity:1;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tvm-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.tvm-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#3a3f5c,#23233a)}
+.tvm-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.72);color:#ffd76a;font-size:13px;font-weight:700;padding:4px 9px;border-radius:999px}
+.tvm-pg{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.72);max-width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvm-pg-none{color:#7ee2a8}.tvm-pg-mild,.tvm-pg-moderate{color:#ffd76a}.tvm-pg-severe{color:#ff9d8a}
+.tvm-overlay{position:absolute;inset-inline:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;text-align:right}
+.tvm-title{font-size:16px;font-weight:700;line-height:1.25}
+.tvm-meta{font-size:12.5px;opacity:.85;margin-top:3px}
+.tvm-time{font-size:17px;font-weight:800;margin-top:5px;color:#ffd76a}
+.tvm-nav{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
+.tvm-btn{width:40px;height:40px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:#1a1a1a}
+.tvm-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:10px 0 4px;scrollbar-width:none}
+.tvm-filters::-webkit-scrollbar{display:none}
+.tvm-chip{flex:0 0 auto;border:1px solid #ddd;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;background:#fff;color:#1a1a1a;cursor:pointer;white-space:nowrap}
+.tvm-chip.sel{background:#1a1a1a;color:#fff;border-color:transparent}
+.tvm-chip:disabled{opacity:.45;cursor:default}
+.tvm-chipnote{display:block;font-size:9.5px;font-weight:500;opacity:.8}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+th{font-size:12px;color:#666;text-align:right;padding:8px 10px;border-bottom:1px solid #eee}
+td{padding:10px;border-bottom:1px solid #f2f2f2;font-size:13.5px;vertical-align:middle}
+td.t{font-weight:700;white-space:nowrap}
+.rate{display:block;font-size:11.5px;color:#8a6400;margin-top:2px}
+.pgchip{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.pg-none{background:rgba(46,160,90,.14);color:#1d7a44}
+.pg-mild,.pg-moderate{background:rgba(200,150,20,.16);color:#8a6400}
+.pg-severe{background:rgba(200,60,40,.12);color:#b03a2a}
+.note{background:#fff8e6;border:1px solid #f0e0a8;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:14px;color:#6b5b12}
+.empty{padding:20px 12px;text-align:center;color:#666;font-size:13px;border:1px dashed #ddd;border-radius:12px}
+@media (min-width:600px){ .tvm-slide{flex-basis:56%;margin-inline:-11%;} }
+@media (max-width:480px){ .tvm-pg{font-size:9.5px;padding:3px 7px;max-width:88%} .tvm-badge{display:none} td,th{padding:7px 6px;font-size:12.5px} }
+</style></head><body><div class="wrap">
+<h1>🎬 أفلام الليلة على التلفزيون</h1>
+<div class="meta">آخر تحديث: ١٢ ديسمبر في ١:٣١ م بتوقيت قطر · اليوم: 2026-12-12</div>
+<div class="tvm-sliderwrap" dir="ltr" id="sliderwrap" style="display:none">
+  <div class="tvm-slider" id="slider"></div>
+  <div class="tvm-nav"><button type="button" class="tvm-btn" id="next" aria-label="التالي">›</button><button type="button" class="tvm-btn" id="play" aria-label="إيقاف">⏸</button><button type="button" class="tvm-btn" id="prev" aria-label="السابق">‹</button></div>
+</div>
+<div class="tvm-filters" id="filters"></div>
+<div id="tablewrap"></div>
+<div class="note">المواعيد من جدول السينما.كوم بتوقيت قطر كما وردت في المصدر؛ القنوات قد تُغيّر برامجها. الجدول لا يؤكد وجود ترجمة عربية أو لغتها. قنوات ART غير متوفرة في المصدر.</div>
+</div>
+<script>
+const ROWS = [{"day":"2026-12-12","title":"Baby Driver","channel":"beIN Movies Action","start":"8:00م","rating":"7.6","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_9338394d2c0bafdb49737f24e28cf4405e29f3eec38d5d3021f4eeef186f9abf.jpg"},{"day":"2026-12-12","title":"Irresistible","channel":"MBC Max","start":"8:00م","rating":"5.6","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_a8b62d7376f31fea1d851a2126078e0a1a7ffcaf738b243adb4167e4e37dbf41.jpg"},{"day":"2026-12-12","title":"Minions: The Rise of Gru","channel":"beIN Movies Family","start":"8:30م","rating":"6.7","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_f37f5d000c276b16a710c4f53c0a8fef2ccdc35a243ab8d95d3623f905e4af0e.jpg"},{"day":"2026-12-12","title":"The Naked Gun","channel":"beIN Movies Premiere","start":"9:00م","rating":"4.9","pg":"moderate","poster":"https://media0110.elcinema.com/uploads/_150x200_82dfafbe50cbbe3e71e978b7a2e169897f8fb551cbd75b378b4c7a64d0417f82.jpg"},{"day":"2026-12-12","title":"Love Lies Bleeding","channel":"OSN Movies Premiere","start":"9:00م","rating":"5.5","pg":"moderate","poster":"https://media0110.elcinema.com/uploads/_150x200_e8be007eaf1ae0aac00e237cbf9c908523722d42a964b2c3885fb8219683b67c.jpg"},{"day":"2026-12-12","title":"Dorian Gray","channel":"OSN Movies Hollywood","start":"9:00م","rating":"","pg":"severe","poster":"https://media0110.elcinema.com/uploads/_150x200_4048c887da54178a526a68da7ace7d1fc95a21417ecacf8a3bddd0dc20973cfb.jpg"},{"day":"2026-12-12","title":"Life as We Know It","channel":"MBC2","start":"9:00م","rating":"6.0","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_d33c07ba76520eb8a1a36d94fb0cac3c01c820a4e959f1a43277261b23d9bedd.jpg"},{"day":"2026-12-12","title":"Wonder Woman","channel":"OSN Movies Action","start":"9:15م","rating":"8.1","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_52707cba913b2d8be7f9b249c39c862e51845bbbb7e41603dca090b853e8343a.jpg"},{"day":"2026-12-12","title":"Django Unchained","channel":"beIN Movies Drama","start":"9:30م","rating":"8.8","pg":"moderate","poster":"https://media0110.elcinema.com/uploads/_150x200_6b90b4965d3ecf5ff34cb8f4e547888163d28b4f33e544bf357d8c174026ea56.jpg"},{"day":"2026-12-12","title":"Rambo: First Blood Part II","channel":"beIN Movies Action","start":"10:00م","rating":"6.2","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_85de18b0c7b293ad6b4a3bb8d366ab717bb0cc5c3d7eebaebc8ffb5450c25b9e.jpg"},{"day":"2026-12-12","title":"Clifford the Big Red Dog","channel":"beIN Movies Family","start":"10:00م","rating":"3.5","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_13508bc0cce697db8279497e31e542ddd64875ae2fecc37935ec24eb757a06f5.jpg"},{"day":"2026-12-12","title":"Ingrid Goes West","channel":"MBC Max","start":"10:00م","rating":"5.0","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_eb74ca0716389e55c652faf1482805ef468b2eafa78cd52d1ad5df7cd62a669a.jpg"},{"day":"2026-12-12","title":"Hamnet","channel":"beIN Movies Premiere","start":"10:30م","rating":"7.5","pg":"moderate","poster":"https://media0110.elcinema.com/uploads/_150x200_79af1e24759fab2a7b63167ab508f2968f3664f30d7e76ab9ebbd6972033f377.jpg"},{"day":"2026-12-12","title":"The Substance","channel":"OSN Movies Premiere","start":"10:50م","rating":"6.4","pg":"severe","poster":"https://media0110.elcinema.com/uploads/_150x200_a2e3345d13ee9cf4bd9e74f783239b3320422991adc36b307002431e452a05f1.jpg"},{"day":"2026-12-12","title":"Runaway Bride","channel":"OSN Movies Hollywood","start":"10:50م","rating":"4.6","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_85a7bdac97cbc46ee9fc149a8d564d803040ff7bc7dbaca520c0ba49958f68ac.jpg"},{"day":"2026-12-12","title":"Horrible Bosses","channel":"MBC2","start":"11:00م","rating":"6.1","pg":"moderate","poster":"https://media0110.elcinema.com/uploads/_150x200_ef7bc6149b725985b5c06915bf95b102f65e830e1d6793ec9533c248f73bd8a2.jpg"},{"day":"2026-12-12","title":"Wonder Woman 1984","channel":"OSN Movies Action","start":"11:35م","rating":"5.0","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_c0d434c079a6481b9a1368cf69bbf2b71807e31081ebd688b64f0fcf18e23a0d.jpg"},{"day":"2026-12-12","title":"Along Came a Spider","channel":"beIN Movies Action","start":"11:45م","rating":"5.2","pg":"mild","poster":"https://media0110.elcinema.com/uploads/_150x200_564a55a096b7e44d70c0d123b71d94f55480df3e2e392917b70cb15e1ed2aeaa.jpg"},{"day":"2026-12-12","title":"Stuart Little 3: Call of the Wild","channel":"beIN Movies Family","start":"11:45م","rating":"6.4","pg":"none","poster":"https://media0110.elcinema.com/uploads/_150x200_8b5040a826ce3cb667e1b778b25cb5da243aa749984019252f0f0aef59884f47.jpg"}];
+const PG_LABEL = { none:'بدون مشاهد جنسية', mild:'خفيفة', moderate:'متوسطة', severe:'قاسية', unknown:'غير مؤكد' };
+const GROUPS = [
+  {id:'all',label:'الكل'},
+  {id:'bein',label:'beIN Movies',m:c=>c.startsWith('beIN')},
+  {id:'osn',label:'OSN Movies',m:c=>c.startsWith('OSN')},
+  {id:'mbc',label:'MBC',m:c=>c.startsWith('MBC')},
+  {id:'mix',label:'Mix',m:c=>c.startsWith('Mix')},
+  {id:'rotana',label:'Rotana',m:c=>c.startsWith('Rotana')},
+  {id:'egy',label:'قنوات مصرية',m:c=>!/^(beIN|OSN|MBC|Mix|Rotana)/.test(c)},
+  {id:'art',label:'ART',disabled:true}
+];
+const N = ROWS.length;
+const wrap = document.getElementById('sliderwrap');
+const slider = document.getElementById('slider');
+if (N > 0) {
+  wrap.style.display = '';
+  const all = [...ROWS, ...ROWS, ...ROWS];
+  slider.innerHTML = all.map((m,i) => '<div class="tvm-slide" data-i="'+i+'">' +
+    (m.poster ? '<img src="'+m.poster+'" alt="" loading="lazy">' : '<div class="tvm-ph">🎬</div>') +
+    (m.rating ? '<span class="tvm-badge">⭐'+m.rating+'</span>' : '') +
+    (m.pg ? '<span class="tvm-pg tvm-pg-'+m.pg+'">'+(PG_LABEL[m.pg]||m.pg)+'</span>' : '') +
+    '<div class="tvm-overlay"><div class="tvm-title">'+m.title+'</div><div class="tvm-meta">'+m.channel+'</div><div class="tvm-time">'+m.start+'</div></div></div>').join('');
+  const slides = () => Array.from(slider.querySelectorAll('.tvm-slide'));
+  let abs = N, holdUntil = 0, paused = false, idleT = 0;
+  const scrollToSlide = (i,b) => { const s = slides()[i]; if (s) slider.scrollTo({ left: s.offsetLeft - (slider.clientWidth - s.clientWidth)/2, behavior: b||'smooth' }); };
+  const nearest = () => { const c = slider.scrollLeft + slider.clientWidth/2; let best=N,bd=1e9; slides().forEach((s,i)=>{ const d=Math.abs(s.offsetLeft+s.clientWidth/2-c); if(d<bd){bd=d;best=i} }); return best; };
+  const paint = () => { const a = nearest(); slides().forEach((s,i)=>{ s.className = 'tvm-slide' + (i===a?' active':i===a-1?' prev':i===a+1?' next':' far'); }); abs = a; };
+  const step = (dir) => { let c = abs; if (c < N) { c += N; scrollToSlide(c,'auto'); } else if (c >= 2*N) { c -= N; scrollToSlide(c,'auto'); } scrollToSlide(c+dir); abs = c+dir; setTimeout(paint, 380); };
+  document.getElementById('next').onclick = () => { holdUntil = Date.now()+8000; step(1); };
+  document.getElementById('prev').onclick = () => { holdUntil = Date.now()+8000; step(-1); };
+  const playBtn = document.getElementById('play');
+  playBtn.onclick = () => { paused = !paused; playBtn.textContent = paused ? '▶' : '⏸'; };
+  slider.addEventListener('pointerdown', () => { holdUntil = Date.now()+10000; });
+  slider.addEventListener('touchstart', () => { holdUntil = Date.now()+10000; }, {passive:true});
+  slider.addEventListener('scroll', () => { paint(); clearTimeout(idleT); idleT = setTimeout(()=>{ abs = nearest(); }, 300); });
+  setInterval(() => { if (!paused && Date.now() >= holdUntil) step(1); }, 3500);
+  scrollToSlide(N, 'auto'); paint();
+}
+// table
+const tw = document.getElementById('tablewrap');
+function renderTable(g){
+  const grp = GROUPS.find(x=>x.id===g);
+  const rows = g==='all' ? ROWS : ROWS.filter(m=>grp.m(m.channel));
+  if (!rows.length){ tw.innerHTML = '<div class="empty">'+(N===0?'لا توجد بيانات لهذا اليوم بعد. أول تحديث بيتم مع تشغيل الورك فلو.':'مفيش أفلام على القناة دي في جدول الليلة.')+'</div>'; return; }
+  tw.innerHTML = '<table><thead><tr><th>الوقت</th><th>الفيلم</th><th>القناة</th></tr></thead><tbody>' +
+    rows.map(m=>'<tr><td class="t">'+m.start+'</td><td>'+m.title+(m.rating?'<span class="rate">⭐'+m.rating+'</span>':'')+'</td><td>'+m.channel+'</td></tr>').join('') +
+    '</tbody></table>';
+}
+const f = document.getElementById('filters');
+f.innerHTML = GROUPS.map(x=>'<button type="button" class="tvm-chip'+(x.id==='all'?' sel':'')+'" data-g="'+x.id+'"'+(x.disabled?' disabled':'')+'>'+x.label+(x.disabled?'<span class="tvm-chipnote">غير مشمولة في المصدر</span>':'')+'</button>').join('');
+f.querySelectorAll('.tvm-chip').forEach(b => b.onclick = () => { if(b.disabled) return; f.querySelectorAll('.tvm-chip').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); renderTable(b.dataset.g); });
+renderTable('all');
+</script>
+</body></html>
